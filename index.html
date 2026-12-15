@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranked Gym</title>
+<style>
+  body { margin: 0; background: #0b0d12; color: white; font-family: system-ui, sans-serif; text-align: center; }
+  h1 { margin: 16px 0 8px; }
+  button { font: inherit; font-weight: 700; padding: 12px 24px; border: 0; border-radius: 10px; background: #39ff88; color: #0b0d12; cursor: pointer; }
+  #stage { position: relative; display: inline-block; margin-top: 12px; max-width: 96vw; }
+  /* flipped so it works like a mirror */
+  video, canvas { display: block; max-width: 100%; max-height: 70vh; transform: scaleX(-1); border-radius: 14px; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #elbow { font-size: 32px; font-weight: 800; margin: 12px; }
+</style>
+</head>
+<body>
+<h1>Ranked Gym</h1>
+<button id="start">Start camera</button>
+<p id="message"></p>
+<div id="stage">
+  <video id="video" autoplay playsinline muted></video>
+  <canvas id="canvas"></canvas>
+</div>
+<div id="elbow">Elbow: --</div>
+
+<script type="module">
+import { PoseLandmarker, FilesetResolver, DrawingUtils }
+  from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/vision_bundle.mjs";
+
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const message = document.getElementById("message");
+const elbow = document.getElementById("elbow");
+const startButton = document.getElementById("start");
+const ctx = canvas.getContext("2d");
+const draw = new DrawingUtils(ctx);
+
+// MediaPipe gives every body point a number. These are the ones for your left arm.
+const SHOULDER = 11, ELBOW = 13, WRIST = 15;
+
+// ---------------------------------------------------------------
+// YOUR TURN
+// a, b and c are points, like { x: 320, y: 200 }.
+// Return the angle at b, in degrees.
+// Straight arm = about 180. Bent arm = a smaller number.
+// ---------------------------------------------------------------
+function getAngle(a, b, c) {
+  return null;
+}
+
+let pose;
+let lastTime = -1;
+
+startButton.onclick = async () => {
+  startButton.disabled = true;
+  try {
+    message.textContent = "Loading... the first time can take a bit.";
+    const files = await FilesetResolver.forVisionTasks(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm");
+    pose = await PoseLandmarker.createFromOptions(files, {
+      baseOptions: {
+        modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+      },
+      runningMode: "VIDEO",
+      numPoses: 1
+    });
+    video.srcObject = await navigator.mediaDevices.getUserMedia({ video: true });
+    await video.play();
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    message.textContent = "";
+    startButton.remove();
+    loop();
+  } catch (error) {
+    message.textContent = "Error: " + error.message;
+    startButton.disabled = false;
+  }
+};
+
+// Runs once for every frame
+function loop() {
+  if (video.currentTime !== lastTime) {
+    lastTime = video.currentTime;
+    const result = pose.detectForVideo(video, performance.now());
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const body = result.landmarks[0];
+    if (body) {
+      ctx.shadowColor = "#39ff88";
+      ctx.shadowBlur = 18;
+      draw.drawConnectors(body, PoseLandmarker.POSE_CONNECTIONS, { color: "#39ff88", lineWidth: 5 });
+      draw.drawLandmarks(body, { color: "white", fillColor: "white", radius: 3 });
+
+      // Points come as 0 to 1, so turn them into pixels first
+      const pixel = (i) => ({ x: body[i].x * canvas.width, y: body[i].y * canvas.height });
+      const angle = getAngle(pixel(SHOULDER), pixel(ELBOW), pixel(WRIST));
+      elbow.textContent = angle === null ? "Elbow: --" : "Elbow: " + Math.round(angle) + "°";
+    } else {
+      elbow.textContent = "Step back so I can see you";
+    }
+  }
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
