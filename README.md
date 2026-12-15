@@ -2,7 +2,7 @@
 
 A workout game where your camera is the judge. Do pushups, squats or curls, and it counts the clean ones out loud. Cut the depth or skip the lockout and you get a **NO REP**.
 
-**[Play it](https://hamzaalshantout.github.io/norep/)** (you need a camera)
+**[Play it](https://playnorep.pages.dev/)** (you need a camera)
 
 ## How it works
 
