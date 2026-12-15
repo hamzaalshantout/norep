@@ -17,7 +17,7 @@ export const EXERCISES = {
   pushup: {
     name: "Pushups", joints: ["shoulder", "elbow", "wrist"],
     up: 150, deep: 95, body: "flat", points: 10,
-    setup: "Laptop on the floor, side of your body facing the camera. Get your hands and hips in the shot.",
+    setup: "Put your device on the floor with the side of your body facing the camera. Get your hands and hips in the shot.",
     position: "Get into a pushup with your arms straight, then hold still",
     tooHigh: "Go lower", notLocked: "Lock your arms out",
   },

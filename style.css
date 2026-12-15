@@ -20,7 +20,7 @@ main { display: none; min-height: 100vh; min-height: 100dvh; }
 [data-screen="results"] #results { display: block; }
 
 h1, h2, button, #reps, #call, #points, .label, dd { font-family: var(--big); }
-h1 { font-size: clamp(64px, 11vw, 132px); line-height: .84; margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; }
+h1 { font-size: clamp(64px, 11vw, 132px); line-height: .84; margin: 0; font-weight: 800; letter-spacing: -.01em; }
 h2 { font-size: 32px; line-height: 1.1; margin: 0 0 12px; font-weight: 800; }
 button { font-size: 22px; font-weight: 700; line-height: 1; padding: 15px 22px; border: 0; border-radius: 6px; background: var(--yellow); color: #17181a; cursor: pointer; }
 button:hover { background: #ffcb2e; }
@@ -32,7 +32,7 @@ button.quiet:hover, #sound:hover, #end:hover { background: var(--edge); }
 
 /* Home */
 #home { grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 48px clamp(32px, 6vw, 96px); padding: clamp(24px, 5vw, 64px); max-width: 1240px; margin: 0 auto; align-content: center; }
-.lead { font-size: 22px; margin: 16px 0 28px; }
+.lead { font-size: 22px; margin: 28px 0 28px; }
 fieldset { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 legend, form > label { font-weight: 500; padding: 0; margin-bottom: 8px; display: block; }
 .pick { position: relative; }
