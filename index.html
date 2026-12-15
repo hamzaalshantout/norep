@@ -41,13 +41,17 @@ const draw = new DrawingUtils(ctx);
 const SHOULDER = 11, ELBOW = 13, WRIST = 15;
 
 // ---------------------------------------------------------------
-// YOUR TURN
+// How bent is the arm?
 // a, b and c are points, like { x: 320, y: 200 }.
-// Return the angle at b, in degrees.
+// Returns the angle at b, in degrees.
 // Straight arm = about 180. Bent arm = a smaller number.
 // ---------------------------------------------------------------
 function getAngle(a, b, c) {
-  return null;
+  const toShoulder = Math.atan2(a.y - b.y, a.x - b.x);
+  const toWrist = Math.atan2(c.y - b.y, c.x - b.x);
+  let degrees = Math.abs(toShoulder - toWrist) * 180 / Math.PI;
+  if (degrees > 180) degrees = 360 - degrees;
+  return degrees;
 }
 
 let pose;
